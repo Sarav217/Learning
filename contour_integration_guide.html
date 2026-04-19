@@ -1,0 +1,258 @@
+
+<h2 class="sr-only">Evaluation of Real Definite Integrals by Contour Integration — interactive step-by-step guide covering Type 1, Type 2, and Type 3 with solved examples</h2>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{max-width:720px;padding:2rem 1rem 3rem}
+.hero{padding:2rem 0 1.5rem}
+.hero h1{font-size:26px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.hero p{font-size:15px;color:var(--color-text-secondary);margin-top:.5rem;line-height:1.6}
+.tabs{display:flex;gap:8px;margin:1.5rem 0 1rem;flex-wrap:wrap}
+.tab{padding:7px 18px;font-size:13px;font-weight:500;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.tab:hover:not(.active){background:var(--color-background-secondary)}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;margin-bottom:.75rem}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-amber{background:#FAEEDA;color:#633806}
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:.85rem}
+.step-num{min-width:24px;height:24px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0;margin-top:1px}
+.step-body{font-size:14px;color:var(--color-text-primary);line-height:1.65}
+.step-body strong{font-weight:500}
+.math{display:block;background:var(--color-background-secondary);border-left:2.5px solid var(--color-border-secondary);padding:.6rem 1rem;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary);margin:.5rem 0;line-height:1.8;white-space:pre-wrap}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.solved-toggle{width:100%;text-align:left;background:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem;font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.solved-toggle:hover{background:var(--color-background-secondary)}
+.arrow{font-size:11px;color:var(--color-text-secondary);transition:transform .2s}
+.arrow.open{transform:rotate(90deg)}
+.solved-body{display:none;padding:.5rem 0 .25rem}
+.solved-body.open{display:block}
+.sub{font-size:13px;color:var(--color-text-secondary);margin:.4rem 0 .2rem}
+.note{font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.65rem 1rem;margin:.75rem 0;line-height:1.6;border:0.5px solid var(--color-border-tertiary)}
+.result{font-size:15px;font-weight:500;color:var(--color-text-primary);padding:.6rem 1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-primary);margin:.75rem 0;font-family:var(--font-mono)}
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="badge badge-blue">Complex Analysis</div>
+    <h1>Evaluation of real definite integrals by contour integration</h1>
+    <p>A step-by-step guide covering all three types with common procedures and fully solved examples.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('t1')">Type 1 — Trigonometric</button>
+    <button class="tab" onclick="switchTab('t2')">Type 2 — Rational function</button>
+    <button class="tab" onclick="switchTab('t3')">Type 3 — Fourier type</button>
+  </div>
+
+  <div id="t1" class="panel active">
+    <div class="card">
+      <div class="card-title">Form of integral</div>
+      <span class="badge badge-blue">Type 1</span>
+      <span class="math">∫₀²π f(cos θ, sin θ) dθ</span>
+      <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.6">where the integrand is a rational function of sin θ and cos θ. The contour C is the unit circle |z| = 1.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Standard substitution</div>
+      <div class="step"><div class="step-num">1</div><div class="step-body">Put <strong>z = e<sup>iθ</sup></strong>, so |z| = 1 is the unit circle C.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Express the differentials and trig functions:
+        <span class="math">dz = ie^{iθ} dθ  ⟹  dθ = dz / (iz)
+
+cos θ = (z + 1/z) / 2
+
+sin θ = (z − 1/z) / (2i)</span>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Substitute into the integrand to get a contour integral over C.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Find all poles of the resulting f(z) and identify which poles lie <strong>inside |z| = 1</strong>.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Apply <strong>Cauchy's Residue Theorem</strong>:
+        <span class="math">∮_C f(z) dz = 2πi × (sum of residues whose poles lie inside |z|=1)</span>
+      </div></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="card-title" style="font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem">Solved examples</div>
+
+    <button class="solved-toggle" onclick="toggleSolved(this)">
+      Example 1 — ∫₀²π dθ / (13 + 5 sin θ) <span class="arrow">▶</span>
+    </button>
+    <div class="solved-body">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Put z = e^{iθ}, C: |z|=1. Then dθ = dz/(iz) and sin θ = (z−1/z)/(2i).</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">The integral becomes:
+        <span class="math">∫_C [dz/(iz)] / [13 + 5·(z−1/z)/(2i)]</span>
+        After simplification:
+        <span class="math">= 2 ∫_C dz / (5z² + 26iz − 5)   … (1)</span>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Factor the denominator. Let f(z) = 1/(5z² + 26iz − 5):
+        <span class="math">5z² + 26iz − 5 = (z + 5i)(5z + i)
+⟹ f(z) = 1 / [(z + 5i)(5z + i)]</span>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Find poles: z = −5i and z = −i/5.
+        <div class="note">|−5i| = 5 &gt; 1 ⟹ z = −5i lies <em>outside</em> |z|=1.<br>|−i/5| = 1/5 &lt; 1 ⟹ z = −i/5 lies <em>inside</em> |z|=1.</div>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Compute residue at z = −i/5:
+        <span class="math">Res[f(z)]_{z=−i/5} = lim_{z→−i/5} (z+i/5) · 1/[(z+5i)(5z+i)]
+  = 1 / [(−i/5 + 5i)·5]
+  = 1 / [(24i/5)·5]
+  = 1 / 24i</span>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">By Cauchy's Residue Theorem:
+        <span class="math">∫_C dz/(5z²+26iz−5) = 2πi · (1/24i) = π/12   … (2)</span>
+      </div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body">By equations (1) and (2):
+        <div class="result">∫₀²π dθ/(13+5 sin θ)  =  2 × π/12  =  π/6</div>
+      </div></div>
+    </div>
+
+    <button class="solved-toggle" onclick="toggleSolved(this)">
+      Example 2 — ∫₀π cos 2θ / (5 − 4 cos θ) dθ <span class="arrow">▶</span>
+    </button>
+    <div class="solved-body">
+      <div class="step"><div class="step-num">1</div><div class="step-body">The integrand is an <strong>even function</strong>, so:
+        <span class="math">∫₀²π cos2θ/(5−4cosθ) dθ = 2 ∫₀π cos2θ/(5−4cosθ) dθ
+⟹  ∫₀π cos2θ/(5−4cosθ) dθ = ½ ∫₀²π cos2θ/(5−4cosθ) dθ  … (1)</span>
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Put z = e^{iθ}, C: |z|=1. Then dθ = dz/(iz), cos θ = (z+1/z)/2, and note that z² = e^{2iθ} = cos2θ + i·sin2θ, so <strong>cos 2θ = Re(z²)</strong>.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">The 2π integral becomes:
+        <span class="math">= R.P. ∫_C iz² / (2z²−5z+2) dz   … (2)</span>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Factor: f(z) = z²/[(z−2)(2z−1)]. Poles at z = 2 and z = ½.
+        <div class="note">z = 2: lies outside |z|=1.<br>z = 1/2: lies inside |z|=1.</div>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Residue at z = 1/2:
+        <span class="math">Res[f(z)]_{z=1/2} = lim_{z→½} (z−½)·z²/[(z−2)·2(z−½)]
+  = (1/4) / [2(1/2)−4]
+  = (1/4) / (−3)
+  = −1/12</span>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">By Cauchy's Residue Theorem:
+        <span class="math">∫_C z²/(2z²−5z+2) dz = 2πi · (−1/12) = −πi/6   … (3)</span>
+      </div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body">From (2): the 2π integral = R.P. of i·(−πi/6) = R.P.(π/6) = π/6.</div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body">By equation (1):
+        <div class="result">∫₀π cos2θ/(5−4cosθ) dθ  =  ½ × π/6  =  π/12</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div id="t2" class="panel">
+    <div class="card">
+      <div class="card-title">Form of integral</div>
+      <span class="badge badge-teal">Type 2</span>
+      <span class="math">∫₋∞^∞ f(x)/F(x) dx</span>
+      <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.6">where f(x), F(x) are polynomials in x such that x·[f(x)/F(x)] → 0 as x → ∞, and F(x) has no zeros on the real axis.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Closed contour procedure</div>
+      <div class="step"><div class="step-num">1</div><div class="step-body">Consider the contour C = [−R, R] along the real axis + semicircle S of radius R in the <strong>upper half-plane</strong>.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Write: <span class="math">∮_C f(z)/F(z) dz = ∫₋ᴿᴿ f(x)/F(x) dx + ∫_S f(z)/F(z) dz</span></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">By <strong>Cauchy's Lemma</strong>: as R → ∞, the integral over S → 0.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Identify poles in the <strong>upper half-plane</strong> (Im(z) &gt; 0) and apply Cauchy's Residue Theorem:
+        <span class="math">∫₋∞^∞ f(x)/F(x) dx = 2πi × (sum of residues in upper half-plane)</span>
+      </div></div>
+      <div class="note"><strong>Cauchy's Lemma:</strong> If |z·f(z)| → 0 uniformly as |z| → ∞ on the semicircle S, then ∫_S f(z) dz → 0 as R → ∞.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="card-title" style="font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem">Solved example</div>
+
+    <button class="solved-toggle" onclick="toggleSolved(this)">
+      Example — ∫₋∞^∞ x² / [(x²+a²)(x²+b²)] dx,  a,b &gt; 0 <span class="arrow">▶</span>
+    </button>
+    <div class="solved-body">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Let φ(z) = z² / [(z²+a²)(z²+b²)]. Verify x·φ(x) → 0 as x → ∞ ✓</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Poles: z = ±ai, ±bi (all order 1). Those in upper half-plane (Im &gt; 0): <strong>z = ai</strong> and <strong>z = bi</strong>.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Residue at z = ai:
+        <span class="math">Res[φ(z)]_{z=ai} = lim_{z→ai} (z−ai)·z²/[(z−ai)(z+ai)(z²+b²)]
+  = −a² / [(2ai)(b²−a²)]
+  = a / [2i(a²−b²)]</span>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Residue at z = bi:
+        <span class="math">Res[φ(z)]_{z=bi} = −b² / [(a²−b²)(2bi)]
+  = −b / [2i(a²−b²)]</span>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">By Cauchy's Residue Theorem:
+        <span class="math">∮_C φ(z) dz = 2πi · [a/(2i(a²−b²)) + (−b)/(2i(a²−b²))]
+  = 2πi · [(a−b) / (2i(a²−b²))]
+  = π(a−b) / [(a−b)(a+b)]
+  = π/(a+b)</span>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">By Cauchy's Lemma, ∫_S → 0, so:
+        <div class="result">∫₋∞^∞ x²/[(x²+a²)(x²+b²)] dx  =  π/(a+b)</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div id="t3" class="panel">
+    <div class="card">
+      <div class="card-title">Form of integral</div>
+      <span class="badge badge-amber">Type 3</span>
+      <span class="math">∫₋∞^∞ [f(x)/F(x)] cos(mx) dx   or   ∫₋∞^∞ [f(x)/F(x)] sin(mx) dx</span>
+      <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.6">where f(x), F(x) are polynomials, m &gt; 0, f(x)/F(x) → 0 as x → ∞, and F(x) has no real zeros.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Procedure using Jordan's lemma</div>
+      <div class="step"><div class="step-num">1</div><div class="step-body">Consider <span class="math">∮_C [f(z)/F(z)] e^{imz} dz</span> over the same C as Type 2 (upper semicircle).</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Split: <span class="math">= ∫₋ᴿᴿ [f(x)/F(x)] e^{imx} dx + ∫_S [f(z)/F(z)] e^{imz} dz</span></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">By <strong>Jordan's Lemma</strong>: as R → ∞, the integral over S → 0.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Apply Cauchy's Residue Theorem to find ∮_C = 2πi × (sum of residues in upper half-plane).</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Expand e^{imz} = cos(mz) + i·sin(mz), then <strong>equate real parts</strong> to get the cosine integral and <strong>imaginary parts</strong> for the sine integral.</div></div>
+      <div class="note"><strong>Jordan's Lemma:</strong> If |f(z)| → 0 uniformly as |z| → ∞ on S, then ∫_S f(z) e^{imz} dz → 0 as R → ∞ (m &gt; 0, S is the upper semicircle |z| = R).</div>
+    </div>
+
+    <hr class="divider">
+    <div class="card-title" style="font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem">Solved example</div>
+
+    <button class="solved-toggle" onclick="toggleSolved(this)">
+      Example — ∫₀^∞ cos(ax) / (x²+1) dx,  a &gt; 0 <span class="arrow">▶</span>
+    </button>
+    <div class="solved-body">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Since cos(ax)/(x²+1) is an even function:
+        <span class="math">∫₋∞^∞ cos(ax)/(x²+1) dx = 2 ∫₀^∞ cos(ax)/(x²+1) dx
+⟹ ∫₀^∞ cos(ax)/(x²+1) dx = ½ ∫₋∞^∞ cos(ax)/(x²+1) dx   … (1)</span>
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Consider φ(z) = e^{iaz}/(z²+1). Poles at z = ±i.
+        <div class="note">z = i lies in the upper half-plane (Im &gt; 0). z = −i lies below.</div>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Residue at z = i:
+        <span class="math">Res[φ(z)]_{z=i} = lim_{z→i} (z−i)·e^{iaz}/[(z−i)(z+i)]
+  = e^{ia·i} / (2i)
+  = e^{−a} / (2i)</span>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">By Cauchy's Residue Theorem and Jordan's Lemma:
+        <span class="math">∫₋∞^∞ e^{iax}/(x²+1) dx = 2πi · (e^{−a}/2i) = πe^{−a}</span>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Equating real parts on both sides:
+        <span class="math">∫₋∞^∞ cos(ax)/(x²+1) dx = πe^{−a}</span>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">By equation (1):
+        <div class="result">∫₀^∞ cos(ax)/(x²+1) dx  =  (π/2) e^{−a}</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active', ['t1','t2','t3'][i]===id)
+  })
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active', p.id===id)
+  })
+}
+function toggleSolved(btn){
+  const body=btn.nextElementSibling
+  const arrow=btn.querySelector('.arrow')
+  const open=body.classList.toggle('open')
+  arrow.classList.toggle('open',open)
+}
+</script>
